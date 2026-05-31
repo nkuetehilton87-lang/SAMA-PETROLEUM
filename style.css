@@ -1,0 +1,637 @@
+/* Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins', sans-serif;
+}
+
+body{
+    background:#f4f7fa;
+}
+
+/* HEADER */
+.header{
+    width:100%;
+    box-shadow:0 3px 15px rgba(0,0,0,0.08);
+}
+
+/* TOP BAR */
+.top-bar{
+    background:#0b2e59;
+    color:white;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:10px 8%;
+}
+
+.languages a{
+    color:white;
+    text-decoration:none;
+    margin-right:20px;
+    transition:0.3s;
+}
+
+.languages a:hover{
+    color:#ffc107;
+}
+
+.top-contact{
+    display:flex;
+    gap:20px;
+    font-size:14px;
+}
+
+/* NAVIGATION */
+.navbar{
+    background:white;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:18px 8%;
+}
+
+.logo h2{
+    color:#d62828;
+    font-weight:700;
+}
+
+.nav-links{
+    display:flex;
+    list-style:none;
+    gap:25px;
+}
+
+.nav-links li a{
+    text-decoration:none;
+    color:#222;
+    font-weight:500;
+    position:relative;
+    transition:0.3s;
+}
+
+.nav-links li a::after{
+    content:'';
+    position:absolute;
+    width:0;
+    height:3px;
+    background:#d62828;
+    left:0;
+    bottom:-8px;
+    transition:0.3s;
+}
+
+.nav-links li a:hover::after{
+    width:100%;
+}
+
+.nav-links li a:hover{
+    color:#d62828;
+}
+
+/* BUTTONS */
+.auth-buttons{
+    display:flex;
+    gap:10px;
+}
+
+.login-btn{
+    text-decoration:none;
+    color:#0b2e59;
+    border:2px solid #0b2e59;
+    padding:10px 20px;
+    border-radius:30px;
+    transition:0.3s;
+}
+
+.login-btn:hover{
+    background:#0b2e59;
+    color:white;
+}
+
+.register-btn{
+    text-decoration:none;
+    background:#d62828;
+    color:white;
+    padding:10px 22px;
+    border-radius:30px;
+    transition:0.3s;
+}
+
+.register-btn:hover{
+    background:#b71c1c;
+}
+
+/* RESPONSIVE */
+@media(max-width:992px){
+
+    .top-bar{
+        flex-direction:column;
+        gap:10px;
+    }
+
+    .navbar{
+        flex-direction:column;
+        gap:20px;
+    }
+
+    .nav-links{
+        flex-wrap:wrap;
+        justify-content:center;
+    }
+}
+
+@media(max-width:600px){
+
+    .nav-links{
+        flex-direction:column;
+        text-align:center;
+    }
+
+    .auth-buttons{
+        flex-direction:column;
+        width:100%;
+    }
+
+    .login-btn,
+    .register-btn{
+        text-align:center;
+    }
+}
+
+/* style.css
+   Polished, responsive styles for your SAMA Petroleum Products page.
+   Save this file as style.css in the same folder as your HTML.
+*/
+
+/* ---------- Theme variables ---------- */
+:root{
+  --bg: #f6f8fa;
+  --card: #ffffff;
+  --accent: #0b6cf6;
+  --accent-strong: #075ad6;
+  --text: #0f1724;
+  --muted: #586274;
+  --radius: 10px;
+  --shadow: 0 6px 18px rgba(16,24,40,0.06);
+  --max-width: 1100px;
+}
+
+/* ---------- Reset & basics ---------- */
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background:var(--bg);
+  color:var(--text);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  line-height:1.5;
+  font-size:16px;
+}
+
+/* ---------- Layout container helpers ---------- */
+header, .page-banner, .product-grid, footer {
+  width:100%;
+  display:block;
+}
+
+.header-inner, .page-inner {
+  max-width:var(--max-width);
+  margin:0 auto;
+  padding:1rem 1.25rem;
+}
+
+/* ---------- Header & Navigation ---------- */
+header{
+  background: linear-gradient(180deg, rgba(11,108,246,0.04), transparent);
+  border-bottom: 1px solid rgba(15,23,36,0.06);
+  position:sticky;
+  top:0;
+  z-index:40;
+  backdrop-filter: blur(4px);
+}
+.header-inner{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:1rem;
+}
+.logo{
+  font-weight:700;
+  font-size:1.1rem;
+  letter-spacing:0.6px;
+  color:var(--accent-strong);
+}
+nav ul{
+  list-style:none;
+  margin:0;
+  padding:0;
+  display:flex;
+  gap:0.6rem;
+  align-items:center;
+}
+nav a{
+  display:inline-block;
+  padding:0.55rem 0.9rem;
+  color:var(--muted);
+  text-decoration:none;
+  border-radius:8px;
+  transition:all .15s ease;
+  font-weight:500;
+  font-size:0.95rem;
+}
+nav a:hover, nav a:focus{ color:var(--text); background: rgba(11,108,246,0.06); }
+nav a.active{
+  background:var(--accent);
+  color:#fff;
+  box-shadow: 0 6px 18px rgba(11,108,246,0.12);
+}
+
+/* ---------- Page heading & table ---------- */
+.page-inner h1, p > h1 {
+  margin:1.2rem 0;
+  font-size:1.6rem;
+  color:var(--text);
+}
+
+/* Table wrapper: allows horizontal scroll on small screens */
+p { margin: 0 1.25rem; } /* keep default spacing tidy for content before banner */
+p > table {
+  width:100%;
+  border-collapse:collapse;
+  margin: 0 0 1.25rem 0;
+  background:var(--card);
+  border-radius:8px;
+  overflow:hidden;
+  box-shadow:var(--shadow);
+}
+
+/* Table styling */
+table{
+  width:100%;
+  border-collapse:collapse;
+  font-size:0.98rem;
+}
+th, td{
+  padding:0.85rem 1rem;
+  text-align:left;
+  border-bottom:1px solid rgba(15,23,36,0.06);
+}
+th{
+  background:var(--accent);
+  color:#fff;
+  font-weight:600;
+  font-size:0.95rem;
+}
+td{ color:var(--text); }
+tr:last-child td{ border-bottom: none; }
+
+/* Small screens: make table scrollable */
+@media (max-width:720px){
+  p{ overflow-x:auto; -webkit-overflow-scrolling:touch; padding:0.5rem 0.75rem; }
+  table{ min-width:620px; } /* forces horizontal scroll on very small screens */
+}
+
+/* ---------- Page banner / hero ---------- */
+.page-banner{
+  background: linear-gradient(135deg, rgba(11,108,246,0.06), rgba(3,155,163,0.02));
+  padding:2.2rem 0;
+  margin-top:0.8rem;
+}
+.page-banner .page-inner{ display:flex; align-items:center; }
+.page-banner h1{
+  margin:0;
+  font-size:2rem;
+  color:var(--accent-strong);
+}
+
+/* ---------- Product grid ---------- */
+.product-grid{
+  max-width:var(--max-width);
+  margin:1.2rem auto 2rem;
+  padding:1rem 1.25rem;
+  display:grid;
+  gap:1rem;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  align-items:start;
+}
+
+.product-card{
+  background:var(--card);
+  border-radius:var(--radius);
+  overflow:hidden;
+  box-shadow:var(--shadow);
+  transition:transform .18s ease, box-shadow .18s ease;
+  display:flex;
+  flex-direction:column;
+}
+.product-card:hover{
+  transform: translateY(-6px);
+  box-shadow: 0 18px 40px rgba(16,24,40,0.10);
+}
+.product-card img{
+  width:100%;
+  height:160px;
+  object-fit:cover;
+  display:block;
+}
+.product-card h3{
+  margin:0.9rem 1rem 0.25rem;
+  font-size:1.05rem;
+  color:var(--text);
+}
+.product-card p{
+  margin:0 1rem 1rem;
+  color:var(--muted);
+  font-size:0.95rem;
+}
+
+/* ---------- Footer ---------- */
+footer{
+  margin-top:1.5rem;
+  padding:1rem 0;
+  background:transparent;
+  color:var(--muted);
+  text-align:center;
+  font-size:0.95rem;
+  border-top:1px solid rgba(15,23,36,0.03);
+}
+
+/* ---------- Accessibility & small touches ---------- */
+a:focus{ outline:3px solid rgba(11,108,246,0.12); outline-offset:3px; border-radius:6px; }
+img{ display:block; }
+
+/* ---------- Mobile adjustments ---------- */
+@media (max-width:720px){
+  .header-inner{ flex-direction:column; align-items:flex-start; gap:0.6rem; padding:0.8rem 1rem; }
+  nav ul{ flex-wrap:wrap; gap:0.4rem; }
+  .page-banner h1{ font-size:1.6rem; }
+  .product-card img{ height:140px; }
+}
+
+/* ---------- Minor HTML issue note (optional) ----------
+   The HTML currently wraps the table inside a <p> with a nested <h1>.
+   For best semantic structure, remove the <p> wrapper and place the <h1> and <table>
+   directly in the document flow. This CSS will still work as-is.
+*/
+
+/* style.css
+   Modern, different look for Branches page of SAMA Petroleum.
+   Save this as style.css and open branches.html to see the styles.
+   Note: Your HTML has some <p> wrappers around headings/sections — CSS handles them,
+   but for best semantics remove <p> around block elements later.
+*/
+
+:root{
+  --bg: #1c2739;         /* deep navy */
+  --card: #606e84;       /* dark card */
+  --accent: #ffb703;     /* warm amber */
+  --accent-2: #00b4d8;   /* cyan highlight */
+  --muted: #98a0ab;
+  --glass: rgba(255,255,255,0.04);
+  --radius: 12px;
+  --max-width: 1100px;
+  --shadow: 0 10px 30px rgba(52, 80, 100, 0.6);
+  --glass-2: linear-gradient(135deg, rgba(68, 71, 93, 0.06), rgba(0,180,216,0.03));
+}
+
+/* Reset basics */
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background: linear-gradient(180deg, #4f82ac 0%, #303c56 55%);
+  color:#e6eef8;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  line-height:1.45;
+  font-size:16px;
+  padding-bottom:40px;
+}
+
+/* Header */
+header{
+  backdrop-filter: blur(6px);
+  background: linear-gradient(180deg, rgba(70, 80, 95, 0.55), rgba(59, 67, 80, 0.35));
+  border-bottom:1px solid rgba(255,255,255,0.03);
+  position:sticky;
+  top:0;
+  z-index:40;
+}
+header .logo{
+  font-weight:700;
+  letter-spacing:1px;
+  color:var(--accent);
+  padding:0.85rem 1.25rem;
+  display:inline-block;
+  font-size:1.05rem;
+}
+nav{
+  display:inline-block;
+}
+nav ul{
+  list-style:none;
+  margin:0;
+  padding:0;
+  display:flex;
+  gap:0.35rem;
+  align-items:center;
+  padding-right:1.25rem;
+}
+nav a{
+  color:var(--muted);
+  text-decoration:none;
+  padding:0.6rem 0.9rem;
+  border-radius:8px;
+  font-weight:600;
+  font-size:0.92rem;
+  transition:all .15s ease;
+}
+nav a:hover{ color:#fff; background:rgba(255,255,255,0.03); }
+nav a.active{
+  color:#7d8688;
+  background:var(--accent);
+  box-shadow: 0 8px 24px rgba(255,183,3,0.12);
+}
+
+/* Page wrapper for content */
+main, .content{
+  max-width: var(--max-width);
+  margin: 1.1rem auto;
+  padding: 0 1.25rem;
+}
+
+/* Registration & Login sections - styled side by side on wide screens */
+.register-section, .login-section{
+  background: linear-gradient(180deg, rgba(125, 112, 112, 0.02), rgba(130, 107, 107, 0.01));
+  border-radius: var(--radius);
+  padding:1.1rem;
+  box-shadow: var(--shadow);160, 133, 133, 0.03
+  border: 1px solid blu();
+  margin-bottom:1rem;
+}
+
+/* Use a two-column layout on desktop */
+.form-row{
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap:1rem;
+}
+@media (max-width:900px){
+  .form-row{ grid-template-columns: 1fr; }
+}
+
+/* Headings inside forms */
+.register-section h2, .login-section h2{
+  margin:0 0 0.75rem 0;
+  color:var(--accent-2);
+  font-size:1.15rem;
+}
+
+/* Form styles */
+form{
+  display:block;
+  gap:0.6rem;
+}
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="password"]{
+  width:100%;
+  padding:0.75rem 0.9rem;
+  border-radius:8px;
+  border:1px solid rgba(255,255,255,0.06);
+  background: rgba(255,255,255,0.02);
+  color: #e6eef8;
+  margin-bottom:0.6rem;
+  font-size:0.95rem;
+  outline:none;
+  transition: box-shadow .12s ease, border-color .12s ease;
+}
+input::placeholder{ color: rgba(230,238,248,0.45); }
+
+/* Input focus */
+input:focus{
+  border-color: rgba(0,180,216,0.9);
+  box-shadow: 0 6px 20px rgba(0,180,216,0.08);
+}
+
+/* Buttons */
+button{
+  display:inline-block;
+  padding:0.7rem 1rem;
+  background:var(--accent);
+  color:#072a2f;
+  border:none;
+  border-radius:8px;
+  font-weight:700;
+  cursor:pointer;
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+button:hover{ transform: translateY(-2px); box-shadow: 0 14px 30px rgba(11,108,246,0.12); }
+
+/* Page banner */
+.page-banner{
+  margin:1rem 0;
+  border-radius:12px;
+  overflow:hidden;
+  position:relative;
+  display:flex;
+  align-items:center;
+  min-height:180px;
+  background: linear-gradient(90deg, rgba(255,183,3,0.06), rgba(0,180,216,0.03));
+}
+.page-banner img{
+  width:100%;
+  height:180px;
+  object-fit:cover;
+  opacity:0.55;
+  filter: saturate(0.9) contrast(0.95);
+  position:absolute;
+  inset:0;
+}
+.page-banner h1{
+  position:relative;
+  z-index:2;
+  margin:0;
+  padding:1.25rem;
+  color:#fff;
+  font-size:1.6rem;
+  text-shadow: 0 6px 18px rgba(2,6,23,0.6);
+}
+
+/* Branch container grid */
+.branch-container{
+  max-width: var(--max-width);
+  margin:1rem auto;
+  padding:0 1.25rem;
+  display:grid;
+  gap:1rem;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+/* Branch cards */
+.branch-card{
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border-radius:14px;
+  padding:1.1rem;
+  border:1px solid rgba(255,255,255,0.03);
+  box-shadow:0 8px 28px rgba(2,6,23,0.45);
+  transition: transform .15s ease, box-shadow .15s ease;
+  display:flex;
+  flex-direction:column;
+  gap:0.6rem;
+  align-items:flex-start;
+}
+.branch-card h2{
+  margin:0;
+  color:var(--accent);
+  font-size:1.1rem;
+}
+.branch-card p{
+  margin:0;
+  color:var(--muted);
+  font-size:0.95rem;
+}
+
+/* Hover effect adds a subtle illuminated border */
+.branch-card:hover{
+  transform: translateY(-6px);
+  box-shadow: 0 26px 60px rgba(0,180,216,0.08);
+  border: 1px solid rgba(0,180,216,0.14);
+}
+
+/* Footer */
+footer{
+  text-align:center;
+  color:var(--muted);
+  margin-top:1.6rem;
+  font-size:0.95rem;
+}
+
+/* Accessibility */
+a:focus{ outline:3px solid rgba(0,180,216,0.12); outline-offset:3px; border-radius:6px; }
+
+/* Small-screen tweaks */
+@media (max-width:600px){
+  header .logo{ padding-left:0.9rem; font-size:1rem; }
+  nav ul{ gap:0.25rem; padding-right:0.6rem; }
+  .page-banner h1{ font-size:1.25rem; padding:0.9rem; }
+  .branch-card{ padding:0.9rem; border-radius:10px; }
+  button{ width:100%; }
+}
+
+/* Helpful utility (optional): center top area forms side-by-side when space allows */
+.forms-grid{
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap:1rem;
+  align-items:start;
+}
+@media (max-width:900px){ .forms-grid{ grid-template-columns: 1fr; } }
